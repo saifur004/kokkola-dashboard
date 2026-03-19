@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kokkola — Green Industrial Capital | Saivion</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07090f;--surf:#0e1219;--surf2:#141b26;
+  --border:#1a2333;--border2:#243044;
+  --g:#00dfa2;--b:#3b82f6;--o:#f97316;--y:#eab308;--p:#a855f7;--pk:#ec4899;
+  --text:#e2e8f4;--sub:#8899aa;--dim:#3d5066;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'DM Mono',monospace;font-size:12px;line-height:1.6;overflow-x:hidden;}
+
+/* NOISE */
+body::after{content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:9999;}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:flex-end;padding:0 64px 72px;overflow:hidden;border-bottom:1px solid var(--border);}
+.hero-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(0,223,162,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(0,223,162,.025) 1px,transparent 1px);
+  background-size:48px 48px;animation:gridScroll 25s linear infinite;}
+@keyframes gridScroll{to{background-position:0 48px;}}
+.orb{position:absolute;border-radius:50%;pointer-events:none;}
+.orb1{width:700px;height:700px;top:-200px;right:-150px;background:radial-gradient(circle at 40% 40%,rgba(0,223,162,.09) 0%,transparent 65%);}
+.orb2{width:400px;height:400px;bottom:-50px;left:50px;background:radial-gradient(circle,rgba(59,130,246,.07) 0%,transparent 70%);}
+
+.hero-eye{font-size:10px;letter-spacing:.28em;text-transform:uppercase;color:var(--g);margin-bottom:28px;opacity:0;animation:up .6s ease forwards .1s;}
+.hero-h{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(54px,9vw,110px);line-height:.9;letter-spacing:-.03em;max-width:900px;opacity:0;animation:up .7s ease forwards .3s;}
+.hero-h .g{color:var(--g);position:relative;display:inline-block;}
+.hero-h .g::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:2px;background:var(--g);transform:scaleX(0);transform-origin:left;animation:scaleX 1s ease forwards 1.1s;}
+@keyframes scaleX{to{transform:scaleX(1);}}
+.hero-tag{font-family:'Fraunces',serif;font-style:italic;font-size:18px;color:var(--sub);margin-top:28px;max-width:480px;opacity:0;animation:up .7s ease forwards .5s;}
+.hero-kpis{display:flex;gap:0;margin-top:56px;border:1px solid var(--border);width:fit-content;opacity:0;animation:up .7s ease forwards .8s;}
+.kpi{padding:22px 34px;border-right:1px solid var(--border);}
+.kpi:last-child{border-right:none;}
+.kn{font-family:'Syne',sans-serif;font-weight:700;font-size:32px;line-height:1;}
+.kl{font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--sub);margin-top:5px;}
+.ks{font-size:9px;color:var(--dim);margin-top:2px;}
+.hero-scroll{position:absolute;right:64px;bottom:72px;display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);opacity:0;animation:up .5s ease forwards 1.3s;}
+.sl{width:36px;height:1px;background:var(--dim);animation:pulse 2s ease-in-out infinite;}
+@keyframes pulse{0%,100%{opacity:.4;width:36px;}50%{opacity:1;width:52px;}}
+@keyframes up{from{opacity:0;transform:translateY(18px);}to{opacity:1;transform:translateY(0);}}
+
+/* TICKER */
+.ticker{background:var(--surf);border-bottom:1px solid var(--border);padding:10px 0;overflow:hidden;}
+.ticker-track{display:flex;gap:60px;animation:tick 45s linear infinite;white-space:nowrap;width:max-content;}
+@keyframes tick{to{transform:translateX(-50%);}}
+.ti{display:flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.06em;color:var(--sub);flex-shrink:0;}
+.td{width:5px;height:5px;border-radius:50%;background:var(--g);flex-shrink:0;animation:blink 2s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:200;background:rgba(7,9,15,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);display:flex;padding:0 64px;overflow-x:auto;scrollbar-width:none;}
+.nav::-webkit-scrollbar{display:none;}
+.ntab{padding:16px 22px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--sub);cursor:pointer;border:none;border-bottom:2px solid transparent;background:none;transition:.2s;white-space:nowrap;}
+.ntab:hover{color:var(--text);}
+.ntab.on{color:var(--g);border-bottom-color:var(--g);}
+
+/* PAGE */
+.page{display:none;animation:fadeIn .35s ease;}
+.page.on{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.wrap{max-width:1320px;margin:0 auto;padding:56px 64px 80px;}
+
+/* SECTION HEADER */
+.sh{display:flex;align-items:baseline;gap:18px;padding-bottom:20px;margin-bottom:40px;border-bottom:1px solid var(--border);}
+.sh-n{font-size:10px;letter-spacing:.25em;color:var(--g);font-weight:600;}
+.sh-t{font-family:'Syne',sans-serif;font-weight:700;font-size:28px;}
+.sh-d{margin-left:auto;font-size:10px;color:var(--sub);max-width:300px;text-align:right;line-height:1.5;}
+
+/* STAT CARDS */
+.sr{display:grid;gap:1px;background:var(--border);}
+.sr4{grid-template-columns:repeat(4,1fr);}
+.sr3{grid-template-columns:repeat(3,1fr);}
+.sr2{grid-template-columns:repeat(2,1fr);}
+.sc{background:var(--surf);padding:26px 22px;position:relative;overflow:hidden;transition:background .2s;}
+.sc:hover{background:var(--surf2);}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:.2s;}
+.sc:hover::before{opacity:1;}
+.sc.g::before{background:linear-gradient(90deg,var(--g),transparent);}
+.sc.b::before{background:linear-gradient(90deg,var(--b),transparent);}
+.sc.o::before{background:linear-gradient(90deg,var(--o),transparent);}
+.sc.y::before{background:linear-gradient(90deg,var(--y),transparent);}
+.sc.p::before{background:linear-gradient(90deg,var(--p),transparent);}
+.sl2{font-size:9px;letter-spacing:.22em;text-transform:uppercase;color:var(--sub);margin-bottom:10px;}
+.sv{font-family:'Syne',sans-serif;font-weight:700;font-size:36px;line-height:1;margin-bottom:6px;}
+.sv.g{color:var(--g);}.sv.b{color:var(--b);}.sv.o{color:var(--o);}.sv.y{color:var(--y);}.sv.p{color:var(--p);}
+.sd{font-size:11px;color:var(--sub);line-height:1.5;}
+
+/* CHART CARDS */
+.cg{display:grid;gap:1px;background:var(--border);margin-top:1px;}
+.cg2{grid-template-columns:1fr 1fr;}
+.cg3{grid-template-columns:1fr 1fr 1fr;}
+.cc{background:var(--surf);padding:26px;}
+.cc-t{font-family:'Syne',sans-serif;font-weight:600;font-size:13px;color:var(--text);margin-bottom:3px;}
+.cc-s{font-size:10px;color:var(--sub);margin-bottom:22px;}
+.ch{position:relative;}
+.h240{height:240px;}.h280{height:280px;}.h340{height:340px;}.h380{height:380px;}.h200{height:200px;}
+
+/* TABLE */
+.tw{background:var(--surf);margin-top:1px;}
+.th2{padding:16px 22px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);}
+.th2t{font-family:'Syne',sans-serif;font-weight:600;font-size:13px;}
+.th2s{font-size:10px;color:var(--sub);}
+.tsearch{background:var(--surf2);border:1px solid var(--border2);color:var(--text);font-family:'DM Mono',monospace;font-size:11px;padding:7px 14px;border-radius:1px;outline:none;width:220px;transition:.2s;}
+.tsearch:focus{border-color:var(--g);}
+.tsearch::placeholder{color:var(--dim);}
+table{width:100%;border-collapse:collapse;}
+thead th{font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:var(--sub);text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);font-weight:400;cursor:pointer;user-select:none;white-space:nowrap;}
+thead th:hover{color:var(--text);}
+thead th.sorted .sico{color:var(--g);}
+.sico{opacity:.3;margin-left:4px;}
+tbody td{padding:12px 14px;border-bottom:1px solid rgba(26,35,51,.6);font-size:11px;vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:rgba(0,223,162,.04);}
+.amt{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--g);}
+.tbd{color:var(--dim);font-size:10px;font-family:'DM Mono',monospace;font-weight:400;}
+.badge{display:inline-block;padding:3px 9px;font-size:9px;letter-spacing:.06em;font-weight:500;border-radius:1px;white-space:nowrap;}
+.bG{background:rgba(0,223,162,.1);color:var(--g);border:1px solid rgba(0,223,162,.2);}
+.bB{background:rgba(59,130,246,.1);color:var(--b);border:1px solid rgba(59,130,246,.2);}
+.bY{background:rgba(234,179,8,.1);color:var(--y);border:1px solid rgba(234,179,8,.2);}
+.bX{background:rgba(61,80,102,.12);color:var(--sub);border:1px solid var(--border);}
+.dot-t{display:inline-flex;align-items:center;gap:7px;}
+.dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+
+/* SKILL BARS */
+.sbar{margin-bottom:12px;}
+.sbar-row{display:flex;justify-content:space-between;margin-bottom:4px;font-size:10px;}
+.sbar-n{color:var(--text);}
+.sbar-vals{display:flex;gap:10px;}
+.v1{color:var(--sub);}.v2{color:var(--g);font-weight:500;}
+.sbar-track{height:3px;background:var(--border2);border-radius:2px;overflow:hidden;position:relative;}
+.f1{position:absolute;top:0;left:0;height:100%;background:rgba(59,130,246,.35);border-radius:2px;width:0;transition:width 1s ease;}
+.f2{position:absolute;top:0;left:0;height:100%;border-radius:2px;width:0;transition:width 1.2s ease;}
+
+/* CLUSTERS */
+.clust{margin-bottom:22px;}
+.clust-h{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.cdot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.cn{font-family:'Syne',sans-serif;font-weight:600;font-size:12px;}
+.cc2{font-size:10px;color:var(--sub);}
+.ctags{display:flex;flex-wrap:wrap;gap:5px;padding-left:19px;}
+.ctag{background:rgba(255,255,255,.03);border:1px solid var(--border);padding:3px 10px;font-size:10px;color:var(--sub);border-radius:1px;transition:.15s;}
+.ctag:hover{border-color:var(--border2);color:var(--text);}
+
+/* FOOTER */
+.footer{border-top:1px solid var(--border);padding:26px 64px;display:flex;justify-content:space-between;align-items:center;color:var(--dim);font-size:10px;}
+.footer-brand{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--text);}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero{padding:0 24px 56px;}
+  .wrap{padding:40px 24px 60px;}
+  .nav{padding:0 24px;}
+  .footer{padding:24px;flex-direction:column;gap:10px;text-align:center;}
+  .hero-kpis{flex-direction:column;width:100%;}
+  .kpi{border-right:none;border-bottom:1px solid var(--border);}
+  .kpi:last-child{border-bottom:none;}
+  .sr4,.sr3{grid-template-columns:1fr 1fr;}
+  .cg2,.cg3{grid-template-columns:1fr;}
+  .hero-scroll{display:none;}
+  .sh-d{display:none;}
+}
+@media(max-width:560px){
+  .sr4,.sr3,.sr2{grid-template-columns:1fr;}
+  .hero-h{font-size:46px;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="hero-eye">📍 Kokkola, Finland — Industrial Intelligence 2026 &nbsp;·&nbsp; A <a href="https://saivion.com" target="_blank" style="color:var(--g);text-decoration:none;border-bottom:1px solid rgba(0,223,162,.3);">Saivion</a> Report</div>
+  <h1 class="hero-h">Europe's<br><span class="g">Green</span><br>Industrial<br>Frontier</h1>
+  <p class="hero-tag">A full data portrait of Kokkola's investment pipeline, employment, talent needs and business ecosystem — updated 2026.</p>
+  <div class="hero-kpis">
+    <div class="kpi"><div class="kn" style="color:var(--g)">€5.9B</div><div class="kl">Investment Pipeline</div><div class="ks">18 projects · Dec 2025</div></div>
+    <div class="kpi"><div class="kn" style="color:var(--b)">21,321</div><div class="kl">People Employed</div><div class="ks">All sectors · 2023</div></div>
+    <div class="kpi"><div class="kn" style="color:var(--o)">8,250</div><div class="kl">Construction Jobs</div><div class="ks">Peak incoming workforce</div></div>
+    <div class="kpi"><div class="kn" style="color:var(--y)">2,215</div><div class="kl">Permanent New Jobs</div><div class="ks">Long-term positions</div></div>
+    <div class="kpi"><div class="kn" style="color:var(--p)">217</div><div class="kl">Companies</div><div class="ks">Active in Kokkola</div></div>
+  </div>
+  <div class="hero-scroll"><div class="sl"></div>Explore below</div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker"><div class="ticker-track" id="ticker"></div></div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="https://saivion.com" target="_blank" style="display:flex;align-items:center;padding:0 24px 0 0;border-right:1px solid var(--border);margin-right:8px;text-decoration:none;flex-shrink:0;gap:12px;">
+    <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:14px;color:var(--g);letter-spacing:-.01em;">Saivion</span>
+    <a href="https://www.linkedin.com/in/saifur-rahman-4a227323b/" target="_blank" style="display:flex;align-items:center;color:#0a66c2;text-decoration:none;" title="Saifur Rahman on LinkedIn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="#0a66c2" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+    </a>
+  </a>
+  <button class="ntab on" onclick="show('inv',this)">01 · Investments</button>
+  <button class="ntab" onclick="show('emp',this)">02 · Employment</button>
+  <button class="ntab" onclick="show('talent',this)">03 · Talent Needs</button>
+  <button class="ntab" onclick="show('co',this)">04 · Companies</button>
+</nav>
+
+<!-- ═══════════ PAGE 1: INVESTMENTS ═══════════ -->
+<div class="page on" id="p-inv"><div class="wrap">
+  <div class="sh">
+    <span class="sh-n">01</span><h2 class="sh-t">Investment Pipeline</h2>
+    <p class="sh-d">Source: EK/KOSEK Investment Registry, Dec 2025 · 18 projects · some amounts are estimates or TBD</p>
+  </div>
+
+  <div class="sr sr4">
+    <div class="sc g"><div class="sl2">Total Pipeline Value</div><div class="sv g">€5,923M</div><div class="sd">Across 18 announced projects. PlugPower €2,500M · Umicore €1,000M · Keliber €783M · Vanadis €763M</div></div>
+    <div class="sc b"><div class="sl2">Peak Construction Jobs</div><div class="sv b">8,250</div><div class="sd">Arctial 5,000 · PlugPower 1,200 · Keliber 1,000 · Umicore 640 · Vanadis 340</div></div>
+    <div class="sc o"><div class="sl2">Permanent Jobs Created</div><div class="sv o">2,215</div><div class="sd">Arctial 1,500 · PlugPower 400 · Keliber 230 · Origin by Ocean 50 · Vanadis 35</div></div>
+    <div class="sc y"><div class="sl2">Investment Committed (€)</div><div class="sv y">€853.5M</div><div class="sd">Phase 2 decided: Keliber €783M · CABB €50M · Kokkolan Energia €20M · Yara €4M · Energiaverkot €8.5M</div></div>
+  </div>
+
+  <div class="cg cg2">
+    <div class="cc"><div class="cc-t">Investment Value by Theme (M€)</div><div class="cc-s">Projects with known amounts · Hydrogen leads at €3,983M across 3 projects</div><div class="ch h280"><canvas id="cTheme"></canvas></div></div>
+    <div class="cc"><div class="cc-t">Projects by Pipeline Phase</div><div class="cc-s">Count of projects per maturity stage (not by value)</div><div class="ch h280"><canvas id="cPhase"></canvas></div></div>
+  </div>
+  <div class="cg cg2">
+    <div class="cc"><div class="cc-t">Jobs by Theme</div><div class="cc-s">Construction + permanent · Metal Production (Arctial) leads on headcount potential</div><div class="ch h280"><canvas id="cJobs"></canvas></div></div>
+    <div class="cc"><div class="cc-t">Completion Year Distribution</div><div class="cc-s">Projects with known target years · 2025–2026 completions already underway</div><div class="ch h280"><canvas id="cYear"></canvas></div></div>
+  </div>
+
+  <div class="tw">
+    <div class="th2">
+      <div><div class="th2t">All 18 Investment Projects</div><div class="th2s">Click column headers to sort · Search to filter by company or theme</div></div>
+      <input class="tsearch" id="invSearch" placeholder="Search company or theme…" oninput="filterInv()">
+    </div>
+    <div style="overflow-x:auto;">
+      <table id="invTbl">
+        <thead><tr>
+          <th onclick="sortInv(0)">Company <span class="sico">↕</span></th>
+          <th onclick="sortInv(1)">Theme <span class="sico">↕</span></th>
+          <th onclick="sortInv(2)">Investment <span class="sico">↕</span></th>
+          <th onclick="sortInv(3)">Constr. Jobs <span class="sico">↕</span></th>
+          <th onclick="sortInv(4)">Perm. Jobs <span class="sico">↕</span></th>
+          <th onclick="sortInv(5)">Phase <span class="sico">↕</span></th>
+          <th onclick="sortInv(6)">Year <span class="sico">↕</span></th>
+          <th>Capacity</th>
+        </tr></thead>
+        <tbody id="invBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══════════ PAGE 2: EMPLOYMENT ═══════════ -->
+<div class="page" id="p-emp"><div class="wrap">
+  <div class="sh">
+    <span class="sh-n">02</span><h2 class="sh-t">Employment Trends</h2>
+    <p class="sh-d">Source: Statistics Finland 115h & 115j · Kokkola workplace-based employment 2007–2023</p>
+  </div>
+
+  <div class="sr sr3">
+    <div class="sc g"><div class="sl2">Total Employed 2023</div><div class="sv g">21,321</div><div class="sd">Up +6.5% from 20,010 in 2007 · peaked at 21,454 in 2022</div></div>
+    <div class="sc b"><div class="sl2">Manufacturing 2023</div><div class="sv b">3,461</div><div class="sd">Largest single tracked sector · remarkably stable through all economic cycles</div></div>
+    <div class="sc o"><div class="sl2">Admin & Support Growth</div><div class="sv o">+40.8%</div><div class="sd">Fastest growing sector: 905 (2007) → 1,274 (2023) jobs · +369 positions</div></div>
+  </div>
+
+  <div class="cg" style="grid-template-columns:1fr;margin-top:1px;">
+    <div class="cc"><div class="cc-t">Total Workforce 2007–2023</div><div class="cc-s">Kokkola has grown employment consistently, surviving the 2009 and 2020 shocks</div><div class="ch h280"><canvas id="cTotal"></canvas></div></div>
+  </div>
+  <div class="cg cg2">
+    <div class="cc"><div class="cc-t">Sector Employment 2023</div><div class="cc-s">6 tracked industries · Manufacturing = 43% of tracked sector headcount</div><div class="ch h280"><canvas id="cSect"></canvas></div></div>
+    <div class="cc"><div class="cc-t">Sector Change 2007 → 2023 (%)</div><div class="cc-s">Admin & Support +41% · Prof. Services +23% · ICT +12% · Transport −14% · Electricity −33%</div><div class="ch h280"><canvas id="cChg"></canvas></div></div>
+  </div>
+  <div class="cg cg2">
+    <div class="cc"><div class="cc-t">Employer Type Trends 2007–2023</div><div class="cc-s">Private sector growing · state-owned companies steadily declining · local government expanding</div><div class="ch h340"><canvas id="cStack"></canvas></div></div>
+    <div class="cc"><div class="cc-t">Employer Composition 2023</div><div class="cc-s">Private 54.7% · Local gov 32.8% · Entrepreneurs 8.5% · State 3% · State-owned 0.8%</div><div class="ch h340"><canvas id="cEmpPie"></canvas></div></div>
+  </div>
+</div></div>
+
+<!-- ═══════════ PAGE 3: TALENT ═══════════ -->
+<div class="page" id="p-talent"><div class="wrap">
+  <div class="sh">
+    <span class="sh-n">03</span><h2 class="sh-t">Talent & Workforce Needs</h2>
+    <p class="sh-d">Source: KIP HR RoadMap 2025 · employer survey across Kokkola industrial zone · 28 fields surveyed · outlook to 2030</p>
+  </div>
+
+  <div class="sr sr3">
+    <div class="sc g"><div class="sl2">Need in 1–3 Years</div><div class="sv g">289</div><div class="sd">Near-term critical hiring · vocational level accounts for 71% of this demand</div></div>
+    <div class="sc b"><div class="sl2">Need in 1–5 Years</div><div class="sv b">330</div><div class="sd">5-year total · 41 additional roles appear only in years 4–5, driven by investments</div></div>
+    <div class="sc o"><div class="sl2">#1 Critical Field</div><div class="sv o" style="font-size:20px;margin-top:6px;">Mining</div><div class="sd">60 professionals needed now and through 2030 · driven by Keliber lithium refinery ramp-up</div></div>
+  </div>
+
+  <div class="cg cg2">
+    <div class="cc">
+      <div class="cc-t">Talent Demand by Field — All 28 Fields</div>
+      <div class="cc-s">Blue bar = 1–3yr need · Coloured bar = 1–5yr need · numbers on right: 3yr → 5yr</div>
+      <div id="skillBars" style="margin-top:6px;"></div>
+    </div>
+    <div class="cc">
+      <div class="cc-t">Demand by Education Level</div>
+      <div class="cc-s">Vocational training is 68% of total demand · university roles are a growing minority</div>
+      <div class="ch h240"><canvas id="cEdu"></canvas></div>
+      <div style="margin-top:28px;">
+        <div class="cc-t">Fields with Growing Demand (yrs 4–5 extra)</div>
+        <div class="cc-s" style="margin-top:3px;margin-bottom:16px;">Where the 5-year need exceeds the 3-year — investment-driven acceleration</div>
+        <div class="ch h200"><canvas id="cGrow"></canvas></div>
+      </div>
+    </div>
+  </div>
+</div></div>
+
+<!-- ═══════════ PAGE 4: COMPANIES ═══════════ -->
+<div class="page" id="p-co"><div class="wrap">
+  <div class="sh">
+    <span class="sh-n">04</span><h2 class="sh-t">Business Ecosystem</h2>
+    <p class="sh-d">Source: Kokkola company registry · 217 active companies · TOL2008 industry classification</p>
+  </div>
+
+  <div class="sr sr3">
+    <div class="sc g"><div class="sl2">Total Registered Companies</div><div class="sv g">217</div><div class="sd">Active across all industry categories in Kokkola</div></div>
+    <div class="sc b"><div class="sl2">Largest Sector</div><div class="sv b">29</div><div class="sd">Freight transport by road — 13.4% of all companies</div></div>
+    <div class="sc o"><div class="sl2">Industrial Tech + Engineering</div><div class="sv o">40+</div><div class="sd">Engineering design, machining, automation & installation combined</div></div>
+  </div>
+
+  <div class="cg cg2">
+    <div class="cc"><div class="cc-t">Companies by Sector (Top 13)</div><div class="cc-s">TOL2008 classification · logistics is dominant but industrial base is diverse</div><div class="ch h380"><canvas id="cComp"></canvas></div></div>
+    <div class="cc">
+      <div class="cc-t">Strategic Industrial Clusters</div>
+      <div class="cc-s" style="margin-bottom:18px;">Five clusters defining Kokkola's economic identity</div>
+      <div id="clusterMap"></div>
+    </div>
+  </div>
+
+  <div class="tw">
+    <div class="th2">
+      <div><div class="th2t">Company Directory</div><div class="th2s">Search all 217 companies by name, industry or service</div></div>
+      <input class="tsearch" id="coSearch" placeholder="Search company or industry…" oninput="filterCo()">
+    </div>
+    <div style="overflow-x:auto;max-height:420px;overflow-y:auto;">
+      <table id="coTbl">
+        <thead style="position:sticky;top:0;background:var(--surf);">
+          <tr><th>Company</th><th>Industry (TOL2008)</th><th>Services</th></tr>
+        </thead>
+        <tbody id="coBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div></div>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div>
+    <div class="footer-brand">
+      <a href="https://saivion.com" target="_blank" style="color:var(--text);text-decoration:none;">Saivion</a>
+    </div>
+    <div style="margin-top:5px;">Founded by <a href="https://www.linkedin.com/in/saifur-rahman-4a227323b/" target="_blank" style="color:var(--text);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.15);">Saifur Rahman</a> &nbsp;·&nbsp; <a href="https://saivion.com" target="_blank" style="color:var(--g);text-decoration:none;">saivion.com</a> &nbsp;·&nbsp; <a href="https://www.linkedin.com/in/saifur-rahman-4a227323b/" target="_blank" style="color:#0a66c2;text-decoration:none;display:inline-flex;align-items:center;gap:5px;"><svg width="13" height="13" viewBox="0 0 24 24" fill="#0a66c2" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>LinkedIn</a></div>
+    <div style="margin-top:4px;color:var(--dim)">Data: Statistics Finland (115h, 115j) · EK/KOSEK Investments Dec 2025 · KIP HR RoadMap 2025 · Kokkola Company Registry</div>
+  </div>
+  <div style="text-align:right;">
+    Compiled March 2026<br>
+    <a href="https://saivion.com" target="_blank" style="color:var(--g);text-decoration:none;font-size:11px;">saivion.com</a> &nbsp;·&nbsp; <span style="color:var(--dim)">City · Investors · Talent · Internal</span>
+  </div>
+</footer>
+
+<script>
+// ═══ DATA ═══════════════════════════════════════════════════
+
+const INV = [
+  {company:'Boliden Kokkola Oy',           theme:'Circular Economy',  amount:0,    cj:0,    pj:0,    phase:'0. Feasibility', year:null, mw:0,    est:false},
+  {company:'Jervois Finland Oy',            theme:'Battery Tech',      amount:0,    cj:0,    pj:0,    phase:'0. Feasibility', year:null, mw:0,    est:false},
+  {company:'Arctial (Rio Tinto+Mitsubishi)',theme:'Metal Production',  amount:0,    cj:5000, pj:1500, phase:'0. Feasibility', year:null, mw:0,    est:false},
+  {company:'Aurinkokarhu',                  theme:'Solar Energy',      amount:0,    cj:0,    pj:0,    phase:'1. Planning',    year:2026, mw:38,   est:false},
+  {company:'Winda Energy',                  theme:'Solar Energy',      amount:0,    cj:0,    pj:0,    phase:'1. Planning',    year:2027, mw:56,   est:false},
+  {company:'Flexens',                       theme:'Hydrogen',          amount:700,  cj:50,   pj:0,    phase:'1. Planning',    year:2030, mw:300,  est:false},
+  {company:'PlugPower',                     theme:'Hydrogen',          amount:2500, cj:1200, pj:400,  phase:'1. Planning',    year:null, mw:1000, est:true},
+  {company:'Umicore (Expansion Plan)',      theme:'Battery Tech',      amount:1000, cj:640,  pj:0,    phase:'1. Planning',    year:null, mw:0,    est:false},
+  {company:'Vanadis Fuels (TEH2/Aliceco)', theme:'Hydrogen',          amount:763,  cj:340,  pj:35,   phase:'1. Planning',    year:2029, mw:140,  est:false},
+  {company:'Origin by Ocean & CABB',        theme:'Circular Economy',  amount:70,   cj:0,    pj:50,   phase:'1. Planning',    year:2028, mw:0,    est:false},
+  {company:'CABB',                          theme:'Defossilisation',   amount:50,   cj:0,    pj:0,    phase:'2. Decided',     year:2025, mw:0,    est:false},
+  {company:'Keliber',                       theme:'Battery Tech',      amount:783,  cj:1000, pj:230,  phase:'2. Decided',     year:2025, mw:0,    est:false},
+  {company:'Kokkolan Energia',              theme:'Heating',           amount:20,   cj:0,    pj:0,    phase:'2. Decided',     year:2026, mw:120,  est:false},
+  {company:'Hycamite',                      theme:'Hydrogen',          amount:20,   cj:0,    pj:0,    phase:'3. Running',     year:2024, mw:0,    est:false},
+  {company:'Innomost',                      theme:'Other',             amount:5,    cj:20,   pj:0,    phase:'3. Running',     year:2023, mw:0,    est:false},
+  {company:'Kokkolan Energiaverkot',        theme:'Defossilisation',   amount:8.5,  cj:0,    pj:0,    phase:'3. Running',     year:2025, mw:0,    est:false},
+  {company:'Yara',                          theme:'Defossilisation',   amount:4,    cj:0,    pj:0,    phase:'3. Running',     year:2025, mw:0,    est:false},
+  {company:'Umicore (2nd pCAM Line)',       theme:'Battery Tech',      amount:0,    cj:0,    pj:0,    phase:'3. Running',     year:2025, mw:0,    est:false},
+];
+
+const YEARS=[2007,2008,2009,2010,2011,2012,2013,2014,2015,2016,2017,2018,2019,2020,2021,2022,2023];
+const ETOTAL  =[20010,20054,19793,20619,20778,20229,20217,19978,19934,19974,20525,21040,20898,20658,20962,21454,21321];
+const EPRIV   =[11576,11506,10971,11049,11074,10986,11054,10992,10900,10978,11315,11802,11807,11473,11607,12070,11648];
+const ELOCGOV =[5148,5274,5603,6465,6523,6064,6001,5988,6124,6093,6414,6439,6277,6458,6647,6716,7003];
+const ESTATE  =[709,698,781,693,690,681,688,662,635,629,584,601,623,629,630,654,645];
+const EENTR   =[2102,2083,2020,2016,2090,2094,2089,1992,1946,1952,1887,1897,1900,1862,1868,1816,1823];
+const ESTCO   =[458,485,408,393,395,399,380,332,313,299,301,288,258,226,194,179,175];
+
+const SECTS=[
+  {n:'Manufacturing',      v:[3510,3399,3031,3060,3147,3174,3195,3075,3017,3056,3062,3128,3200,3222,3436,3521,3461], c:'#00dfa2'},
+  {n:'Transport & Storage',v:[1216,1289,1262,1251,1283,1281,1227,1177,1107,1119,1130,1186,1161,1120,1176,1122,1041], c:'#f97316'},
+  {n:'Prof. & Scientific', v:[638,765,773,701,722,723,695,703,718,706,720,724,730,725,759,772,782],   c:'#3b82f6'},
+  {n:'Admin & Support',    v:[905,874,954,1042,1093,1083,1011,1012,984,1092,1180,1221,1265,1123,1252,1292,1274], c:'#a855f7'},
+  {n:'ICT',                v:[503,511,548,534,515,488,514,556,554,518,506,526,542,560,533,561,564],   c:'#eab308'},
+  {n:'Electricity & Gas',  v:[177,195,207,203,163,147,145,135,129,120,100,105,105,113,126,123,118],   c:'#ec4899'},
+];
+
+const TALENT=[
+  {f:'Mining (Kaivosala)',                 n3:60, n5:60},
+  {f:'Process Industry',                   n3:32, n5:38},
+  {f:'Lab & Measurement',                  n3:25, n5:30},
+  {f:'Chemical Engineering (all levels)',  n3:21, n5:28},
+  {f:'Electrical & Automation (voc.)',     n3:17, n5:20},
+  {f:'Machine Install. & Maintenance',     n3:15, n5:20},
+  {f:'Transport & Logistics (voc.)',       n3:14, n5:15},
+  {f:'Team Leadership',                    n3:14, n5:14},
+  {f:'Laboratory Technology (AMK)',        n3:10, n5:10},
+  {f:'Mechanical Engineering',             n3:9,  n5:10},
+  {f:'Electrical & Automation (AMK+MSc)', n3:8,  n5:10},
+  {f:'Business & Management',             n3:7,  n5:9},
+  {f:'Battery Technology',                n3:5,  n5:8},
+  {f:'Process & Materials Tech',          n3:7,  n5:8},
+  {f:'Production Technology',             n3:7,  n5:7},
+  {f:'Safety & Security',                 n3:7,  n5:7},
+  {f:'Facility & Cleaning Services',      n3:6,  n5:6},
+  {f:'ICT (AMK+MSc)',                     n3:4,  n5:5},
+  {f:'Logistics (AMK)',                   n3:5,  n5:5},
+  {f:'Civil Engineering',                 n3:5,  n5:5},
+  {f:'Robotics & AI',                     n3:3,  n5:4},
+  {f:'Energy Technology (AMK)',           n3:2,  n5:3},
+  {f:'Bio & Environmental Sciences',      n3:1,  n5:2},
+  {f:'Building Services',                 n3:2,  n5:2},
+  {f:'Physical Sciences / Chemistry',     n3:1,  n5:1},
+  {f:'Energy Sector (vocational)',        n3:0,  n5:1},
+  {f:'Construction Engineering',          n3:1,  n5:1},
+  {f:'Environmental Science',             n3:1,  n5:1},
+];
+
+const COMPANIES=[
+  ['Ab A. Häggblom Oy','Manufacture of lifting and handling equipment',''],
+  ['Ab AT Cargo Oy','Freight transport by road','Transportation of soil, goods, moving services'],
+  ['Ab Dahl Citybus Oy','Non-scheduled bus and motor-coach transport','Charter service, group transportation'],
+  ['Ab Hur Oy (HUR)','Manufacture of sports goods','Pneumatic fitness equipment'],
+  ['Ab J R Vestman Oy','Freight transport by road','Freight, soil transportation'],
+  ['Ab P.W Transport Oy','Freight transport by road','Freight, soil transportation'],
+  ['Ab Tallqvist Energy Oy','Freight transport by road','Freight, energy logistics'],
+  ['Ab Trikatex Oy','Manufacture of tarpaulins and textile articles','Textile industry'],
+  ['Ab Öja Alu-Tank Oy','Manufacture of metal tanks and containers','Metal industry'],
+  ['ABB Oy (Process Automation)','Installation of industrial machinery and equipment',''],
+  ['ABB Oy (RM Service)','Repair and maintenance of special-purpose machines',''],
+  ['Accon Suomi Oy (Alfa-Bag)','Manufacture of plastic packing goods','Plastics industry'],
+  ['Accountor Pohjanmaa Oy','Book-keeping and closing-of-accounts activities','Financial administration, accounting'],
+  ['Accountor Services Oy','Book-keeping and closing-of-accounts activities','Financial administration, accounting'],
+  ['Adapteo Finland Oy','Renting and leasing of machinery and equipment',''],
+  ['ADB Lillhonga Ab','Computer consultancy activities','ICT consultation, software production'],
+  ['Adecco Finland Oy','Temporary employment agency activities','Staffing'],
+  ['A-Insinöörit Rakennuttaminen Oy','Other construction activities',''],
+  ['A-Katsastus Oy / Kokkola','Motor vehicle inspection','MOT tests'],
+  ['Alfame Systems Oy','Computer programming activities','Software production, digitalization'],
+  ['Algol Technics Oy','Repair and maintenance of special-purpose machines',''],
+  ['Alten Group (Finland)','Mechanical and process engineering design','Engineering design'],
+  ['Antti Kangas Oy','Scheduled bus and motor coach transport','Charter, group transportation'],
+  ['Anvia Oyj / Viria','Wired telecommunications activities','Digital services, network services'],
+  ['Apex Automation Oy','Mechanical and process engineering design','Automation & electrical design'],
+  ['AP-Tela Oy','Mechanical and process engineering design','CNC machining, steel structures'],
+  ['Arcturia Oy','Other telecommunications activities','Video conferencing, digital services'],
+  ['Asianajotoimisto Kaitaluoma & Koittola','Legal representation activities','Legal services'],
+  ['Boliden Kokkola Oy','Manufacture of refined lead, zinc and tin','Zinc smelter'],
+  ['Botnia Print Oy','Other printing','Printing services'],
+  ['CABB Oy','Manufacture of other organic basic chemicals','Chemical industry'],
+  ['Flexens Oy','Manufacture of industrial gases','Green hydrogen & ammonia production'],
+  ['Hycamite Oy','Manufacture of industrial gases','Hydrogen production'],
+  ['Innomost Oy','Manufacture of organic chemicals','Birch bark biorefinery'],
+  ['Keliber Oy','Mining of other non-ferrous metal ores','Lithium refinery'],
+  ['Kokkolan Energia','Production and distribution of electricity','Energy'],
+  ['Kokkolan Energiaverkot','Distribution of electricity','LNG terminal, energy networks'],
+  ['Origin by Ocean','Manufacture of organic basic chemicals','Seaweed biorefinery'],
+  ['Patria Aviation Oy','Repair and maintenance of aircraft','Aviation maintenance'],
+  ['PlugPower Finland','Manufacture of industrial gases','Green hydrogen production'],
+  ['Umicore Finland Oy','Manufacture of refined non-ferrous metals','Battery cathode materials (pCAM)'],
+  ['Vanadis Fuels','Manufacture of industrial gases','E-methanol, green hydrogen'],
+  ['Winda Energy','Production of electricity from solar energy','Solar power plant'],
+  ['Yara Suomi Oy','Manufacture of nitrogen compounds','Fertilizer production'],
+];
+
+// ═══ COLOURS ═══
+const TCLR={
+  'Hydrogen':'#3b82f6','Battery Tech':'#00dfa2','Circular Economy':'#a855f7',
+  'Defossilisation':'#eab308','Metal Production':'#f97316','Heating':'#ec4899',
+  'Solar Energy':'#fbbf24','Other':'#3d5066'
+};
+const PCLR={'0. Feasibility':'#3d5066','1. Planning':'#3b82f6','2. Decided':'#eab308','3. Running':'#00dfa2'};
+const PBDG={'0. Feasibility':'bX','1. Planning':'bB','2. Decided':'bY','3. Running':'bG'};
+const TALCLR=['#00dfa2','#3b82f6','#f97316','#eab308','#a855f7','#ec4899'];
+
+// ═══ CHART DEFAULTS ═══
+Chart.defaults.color='#8899aa';
+Chart.defaults.borderColor='#1a2333';
+Chart.defaults.font.family="'DM Mono',monospace";
+Chart.defaults.font.size=10;
+function mk(id,cfg){const c=document.getElementById(id);return c?new Chart(c,cfg):null;}
+
+// ═══ INVESTMENT CHARTS ═══
+function buildInvCharts(){
+  const themes=Object.keys(TCLR);
+  const thAmt=themes.map(t=>INV.filter(i=>i.theme===t).reduce((s,i)=>s+i.amount,0));
+  mk('cTheme',{type:'bar',data:{labels:themes,datasets:[{data:thAmt,backgroundColor:themes.map(t=>TCLR[t]),borderRadius:2,borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`€${c.raw}M`}}},
+    scales:{x:{grid:{display:false},ticks:{maxRotation:30}},y:{grid:{color:'#1a2333'},ticks:{callback:v=>`€${v}M`}}}}});
+
+  const phases=['0. Feasibility','1. Planning','2. Decided','3. Running'];
+  mk('cPhase',{type:'doughnut',data:{labels:phases,datasets:[{data:phases.map(p=>INV.filter(i=>i.phase===p).length),backgroundColor:phases.map(p=>PCLR[p]),borderWidth:0,hoverOffset:8}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'62%',plugins:{legend:{position:'bottom',labels:{padding:14,boxWidth:10}},tooltip:{callbacks:{label:c=>`${c.label}: ${c.raw} project${c.raw>1?'s':''}`}}}}});
+
+  const jobThemes=themes.filter(t=>INV.filter(i=>i.theme===t&&(i.cj+i.pj)>0).length>0);
+  mk('cJobs',{type:'bar',data:{labels:jobThemes,datasets:[
+    {label:'Construction Jobs',data:jobThemes.map(t=>INV.filter(i=>i.theme===t).reduce((s,i)=>s+i.cj,0)),backgroundColor:'rgba(59,130,246,.5)',borderRadius:2,borderWidth:0},
+    {label:'Permanent Jobs',data:jobThemes.map(t=>INV.filter(i=>i.theme===t).reduce((s,i)=>s+i.pj,0)),backgroundColor:'#00dfa2',borderRadius:2,borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:10,padding:12}}},
+    scales:{x:{grid:{display:false},ticks:{maxRotation:30}},y:{grid:{color:'#1a2333'}}}}});
+
+  const yearCounts={};
+  INV.filter(i=>i.year).forEach(i=>yearCounts[i.year]=(yearCounts[i.year]||0)+1);
+  const yrK=Object.keys(yearCounts).sort();
+  mk('cYear',{type:'bar',data:{labels:yrK,datasets:[{label:'Projects completing',data:yrK.map(y=>yearCounts[y]),backgroundColor:'rgba(0,223,162,.3)',borderColor:'#00dfa2',borderWidth:1,borderRadius:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},
+    scales:{x:{grid:{display:false}},y:{grid:{color:'#1a2333'},ticks:{stepSize:1}}}}});
+}
+
+// ═══ INVESTMENT TABLE ═══
+let invData=[...INV],invSortCol=-1,invSortDir=1;
+function renderInvTable(){
+  const q=document.getElementById('invSearch').value.toLowerCase();
+  const rows=invData.filter(i=>i.company.toLowerCase().includes(q)||i.theme.toLowerCase().includes(q)||i.phase.toLowerCase().includes(q));
+  document.getElementById('invBody').innerHTML=rows.map(i=>`<tr>
+    <td style="color:var(--text);font-weight:500">${i.company}</td>
+    <td><span class="dot-t"><span class="dot" style="background:${TCLR[i.theme]}"></span>${i.theme}</span></td>
+    <td>${i.amount>0?`<span class="amt">€${i.amount}M</span>${i.est?' <span style="color:var(--dim);font-size:9px">est.</span>':''}`:'<span class="tbd">TBD</span>'}</td>
+    <td>${i.cj>0?i.cj.toLocaleString():'<span style="color:var(--dim)">—</span>'}</td>
+    <td>${i.pj>0?i.pj.toLocaleString():'<span style="color:var(--dim)">—</span>'}</td>
+    <td><span class="badge ${PBDG[i.phase]}">${i.phase}</span></td>
+    <td style="color:${i.year?'var(--sub)':'var(--dim)'}">${i.year||'—'}</td>
+    <td style="color:var(--sub)">${i.mw>0?i.mw+' MW':'—'}</td>
+  </tr>`).join('');
+}
+function filterInv(){renderInvTable();}
+function sortInv(col){
+  const keys=['company','theme','amount','cj','pj','phase','year'];
+  if(invSortCol===col)invSortDir*=-1;else{invSortCol=col;invSortDir=1;}
+  invData.sort((a,b)=>{const av=a[keys[col]]??'',bv=b[keys[col]]??'';return(av>bv?1:av<bv?-1:0)*invSortDir;});
+  document.querySelectorAll('#invTbl thead th').forEach((th,i)=>{
+    th.classList.toggle('sorted',i===col);
+    th.querySelector('.sico').textContent=i===col?(invSortDir>0?'↑':'↓'):'↕';
+  });
+  renderInvTable();
+}
+
+// ═══ EMPLOYMENT CHARTS ═══
+function buildEmpCharts(){
+  mk('cTotal',{type:'line',data:{labels:YEARS,datasets:[{label:'Total Employed',data:ETOTAL,borderColor:'#00dfa2',backgroundColor:'rgba(0,223,162,.07)',fill:true,tension:.4,pointRadius:3,pointBackgroundColor:'#00dfa2',borderWidth:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{grid:{display:false}},y:{grid:{color:'#1a2333'},min:18500,max:22000}}}});
+
+  const last=SECTS.map(s=>s.v[s.v.length-1]);
+  mk('cSect',{type:'doughnut',data:{labels:SECTS.map(s=>s.n),datasets:[{data:last,backgroundColor:SECTS.map(s=>s.c),borderWidth:0,hoverOffset:8}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'58%',plugins:{legend:{position:'bottom',labels:{padding:12,boxWidth:10}}}}});
+
+  const pct=SECTS.map(s=>Math.round((s.v[s.v.length-1]-s.v[0])/s.v[0]*100));
+  mk('cChg',{type:'bar',data:{labels:SECTS.map(s=>s.n),datasets:[{label:'% Change 2007→2023',data:pct,backgroundColor:pct.map(v=>v>=0?'rgba(0,223,162,.5)':'rgba(249,115,22,.5)'),borderColor:pct.map(v=>v>=0?'#00dfa2':'#f97316'),borderWidth:1,borderRadius:2}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>`${c.raw}%`}}},
+    scales:{x:{grid:{display:false},ticks:{maxRotation:30}},y:{grid:{color:'#1a2333'},ticks:{callback:v=>v+'%'}}}}});
+
+  mk('cStack',{type:'line',data:{labels:YEARS,datasets:[
+    {label:'Private Sector',data:EPRIV,borderColor:'#00dfa2',backgroundColor:'rgba(0,223,162,.12)',fill:true,tension:.4,borderWidth:2,pointRadius:0},
+    {label:'Local Government',data:ELOCGOV,borderColor:'#3b82f6',backgroundColor:'rgba(59,130,246,.1)',fill:true,tension:.4,borderWidth:2,pointRadius:0},
+    {label:'Entrepreneurs',data:EENTR,borderColor:'#eab308',backgroundColor:'rgba(234,179,8,.08)',fill:true,tension:.4,borderWidth:2,pointRadius:0},
+    {label:'State',data:ESTATE,borderColor:'#f97316',backgroundColor:'rgba(249,115,22,.07)',fill:true,tension:.4,borderWidth:2,pointRadius:0},
+    {label:'State-owned Co.',data:ESTCO,borderColor:'#a855f7',backgroundColor:'rgba(168,85,247,.05)',fill:true,tension:.4,borderWidth:2,pointRadius:0},
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:10,padding:10}}},scales:{x:{grid:{display:false}},y:{grid:{color:'#1a2333'}}}}});
+
+  const last2023=[EPRIV[16],ELOCGOV[16],EENTR[16],ESTATE[16],ESTCO[16]];
+  mk('cEmpPie',{type:'doughnut',data:{labels:['Private Sector','Local Government','Entrepreneurs','State','State-owned Co.'],datasets:[{data:last2023,backgroundColor:['#00dfa2','#3b82f6','#eab308','#f97316','#a855f7'],borderWidth:0,hoverOffset:8}]},
+    options:{responsive:true,maintainAspectRatio:false,cutout:'60%',plugins:{legend:{position:'bottom',labels:{padding:12,boxWidth:10}},tooltip:{callbacks:{label:c=>`${c.label}: ${c.raw.toLocaleString()} (${(c.raw/ETOTAL[16]*100).toFixed(1)}%)`}}}}});
+}
+
+// ═══ TALENT CHARTS ═══
+function buildTalentCharts(){
+  const maxN=Math.max(...TALENT.map(t=>t.n5));
+  const container=document.getElementById('skillBars');
+  container.innerHTML=TALENT.map((t,i)=>`
+    <div class="sbar">
+      <div class="sbar-row"><span class="sbar-n">${t.f}</span>
+        <span class="sbar-vals"><span class="v1">${t.n3}</span><span style="color:var(--dim)">→</span><span class="v2">${t.n5}</span></span>
+      </div>
+      <div class="sbar-track">
+        <div class="f1" data-w="${(t.n3/maxN*100).toFixed(1)}%"></div>
+        <div class="f2" data-w="${(t.n5/maxN*100).toFixed(1)}%" style="background:${TALCLR[i%TALCLR.length]}"></div>
+      </div>
+    </div>`).join('');
+  animateBars();
+
+  mk('cEdu',{type:'bar',data:{labels:['Vocational','Bachelor/AMK','Master/DI','PhD'],datasets:[
+    {label:'1–3 years',data:[205,46,34,4],backgroundColor:'rgba(0,223,162,.3)',borderRadius:2,borderWidth:0},
+    {label:'1–5 years',data:[226,56,43,5],backgroundColor:'#00dfa2',borderRadius:2,borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{boxWidth:10,padding:10}}},scales:{x:{grid:{display:false}},y:{grid:{color:'#1a2333'}}}}});
+
+  const grow=TALENT.filter(t=>t.n5>t.n3).slice(0,8);
+  mk('cGrow',{type:'bar',data:{labels:grow.map(t=>t.f.split('(')[0].trim()),datasets:[{label:'Extra roles in years 4–5',data:grow.map(t=>t.n5-t.n3),backgroundColor:'rgba(59,130,246,.6)',borderRadius:2,borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:{color:'#1a2333'}},y:{grid:{display:false},ticks:{font:{size:9}}}}}});
+}
+function animateBars(){
+  setTimeout(()=>{
+    document.querySelectorAll('.f1').forEach(el=>el.style.width=el.dataset.w);
+    document.querySelectorAll('.f2').forEach(el=>el.style.width=el.dataset.w);
+  },150);
+}
+
+// ═══ COMPANY CHARTS & TABLE ═══
+function buildCoCharts(){
+  const industries=[
+    ['Freight transport by road',29],['Mech. & process engineering',7],
+    ['Facilities support',6],['Boat building',6],
+    ['Book-keeping & accounting',5],['Temp employment agencies',5],
+    ['Metal structures manufacture',5],['Equipment leasing',5],
+    ['Building cleaning',5],['Computer programming',4],
+    ['Other printing',4],['Management consultancy',4],['Machining',4],
+  ];
+  mk('cComp',{type:'bar',data:{labels:industries.map(i=>i[0]),datasets:[{data:industries.map(i=>i[1]),
+    backgroundColor:['#00dfa2','#3b82f6','#f97316','#eab308','#a855f7','#ec4899','#00dfa2','#3b82f6','#f97316','#eab308','#a855f7','#ec4899','#3d5066'],
+    borderRadius:2,borderWidth:0}]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false}},
+    scales:{x:{grid:{color:'#1a2333'}},y:{grid:{display:false},ticks:{font:{size:10}}}}}});
+
+  const clusters=[
+    {n:'Battery & Chemicals Hub',  count:6, c:'#00dfa2', cos:['Keliber','Umicore (2 plants)','Jervois Finland','CABB','Boliden Kokkola','Innomost']},
+    {n:'Green Hydrogen & Energy',  count:5, c:'#3b82f6', cos:['PlugPower','Flexens','Hycamite','Vanadis Fuels','Kokkolan Energia']},
+    {n:'Industrial Engineering',   count:5, c:'#f97316', cos:['ABB (2 sites)','Apex Automation','AP-Tela','Alten Group','Algol Technics']},
+    {n:'Logistics & Port Services',count:4, c:'#eab308', cos:['AT Cargo','Tallqvist Energy','J R Vestman','P.W Transport']},
+    {n:'ICT & Digital Services',   count:4, c:'#a855f7', cos:['Alfame Systems','Arcturia','ADB Lillhonga','Anvia/Viria']},
+  ];
+  document.getElementById('clusterMap').innerHTML=clusters.map(cl=>`
+    <div class="clust">
+      <div class="clust-h"><div class="cdot" style="background:${cl.c}"></div><span class="cn">${cl.n}</span><span class="cc2">${cl.count} companies</span></div>
+      <div class="ctags">${cl.cos.map(c=>`<span class="ctag">${c}</span>`).join('')}</div>
+    </div>`).join('');
+}
+function renderCoTable(){
+  const q=document.getElementById('coSearch').value.toLowerCase();
+  const rows=COMPANIES.filter(r=>r[0].toLowerCase().includes(q)||r[1].toLowerCase().includes(q)||r[2].toLowerCase().includes(q));
+  document.getElementById('coBody').innerHTML=rows.map(r=>`<tr>
+    <td style="color:var(--text);font-weight:500">${r[0]}</td>
+    <td style="color:var(--sub)">${r[1]}</td>
+    <td style="color:var(--dim);font-size:10px">${r[2]||'—'}</td>
+  </tr>`).join('');
+}
+function filterCo(){renderCoTable();}
+
+// ═══ TICKER ═══
+function buildTicker(){
+  const items=[
+    '€5,923M Total Investment Pipeline · 18 projects',
+    'PlugPower: €2,500M · 1 GW Green Hydrogen · 1,200 construction + 400 permanent jobs',
+    'Umicore: €1,000M Battery Cathode Materials Expansion',
+    'Keliber: €783M Lithium Battery Chemicals — INVESTMENT DECIDED ✓',
+    'Vanadis Fuels (TotalEnergies group): €763M E-Fuel Plant · target 2029',
+    'Flexens: €700M Green Hydrogen & Ammonia · 300 MW · target 2030',
+    'Arctial (Rio Tinto + Mitsubishi): Low-carbon aluminium · 5,000 constr. + 1,500 perm. jobs',
+    'Origin by Ocean & CABB: €70M World\'s First Seaweed Biorefinery · 50 perm. jobs · 2028',
+    'Total employment 2023: 21,321 — +6.5% since 2007 · all-time high trajectory',
+    'Talent gap: 330 professionals needed by 2030 · Mining is #1 critical field (60 roles)',
+    '217 active companies · 5 strategic industrial clusters · thriving ecosystem',
+    'Admin & Support sector grew +41% since 2007 — services economy expanding',
+    'Private sector employs 54.7% of Kokkola workforce in 2023',
+    'ICT & Professional Services: +22% employment growth 2007–2023',
+  ];
+  const doubled=[...items,...items];
+  document.getElementById('ticker').innerHTML=doubled.map(t=>`<div class="ti"><span class="td"></span><span>${t}</span></div>`).join('');
+}
+
+// ═══ NAVIGATION ═══
+function show(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.ntab').forEach(t=>t.classList.remove('on'));
+  document.getElementById('p-'+id).classList.add('on');
+  btn.classList.add('on');
+  if(id==='talent') animateBars();
+}
+
+// ═══ INIT ═══
+buildTicker();
+buildInvCharts();
+renderInvTable();
+buildEmpCharts();
+buildTalentCharts();
+buildCoCharts();
+renderCoTable();
+</script>
+</body>
+</html>
